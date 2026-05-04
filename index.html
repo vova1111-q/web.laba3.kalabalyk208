@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TravelSphere — гарячі пропозиції</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Підключення бібліотеки Chart.js для Графіки 2D -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="#home">TravelSphere</a>
+
+      <nav class="nav">
+        <a href="#offers">Пропозиції</a>
+        <a href="#news">Новини</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#analytics">Аналітика</a>
+      </nav>
+
+      <div class="nav-actions">
+        <label class="search-box">
+          <input id="globalSearch" type="text" placeholder="Пошук..." />
+          <button id="searchBtn" type="button">Пошук</button>
+        </label>
+
+        <button id="authBtn" class="icon-btn" type="button" title="Авторизація / Реєстрація">👤</button>
+
+        <button id="cartBtn" class="icon-btn" type="button" title="Кошик">
+          🛒 <span id="cartCount" class="badge">0</span>
+        </button>
+
+        <button id="menuBtn" class="icon-btn mobile-only" type="button" title="Меню">☰</button>
+      </div>
+    </div>
+
+    <div id="mobileNav" class="mobile-nav">
+      <a href="#offers">Пропозиції</a>
+      <a href="#news">Новини</a>
+      <a href="#catalog">Каталог</a>
+      <a href="#analytics">Аналітика</a>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero section" id="offers">
+      <div class="container">
+        <div class="section-head">
+          <h1>Гарячі пропозиції для подорожей</h1>
+        </div>
+        <div class="carousel">
+          <button class="carousel-btn prev" id="prevSlide" aria-label="Попередній слайд">‹</button>
+          <div class="carousel-track" id="carouselTrack">
+            <article class="slide">
+              <div class="slide-content">
+                <span class="pill">-35% знижка</span>
+                <h2>Балі, Індонезія</h2>
+                <p>Сонце, океан і найкращі пляжі для відпочинку круглий рік.</p>
+                <div class="slide-meta">
+                  <strong>від 18 900 грн</strong>
+                  <button class="primary" type="button" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">Перейти до каталогу</button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <button class="carousel-btn next" id="nextSlide" aria-label="Наступний слайд">›</button>
+        </div>
+        <div class="carousel-dots" id="carouselDots"></div>
+      </div>
+    </section>
+
+    <section id="news" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Новини компанії</h2>
+          <p>Останні новини у хронологічному порядку. Важливі новини виділені.</p>
+        </div>
+        
+        <div class="news-layout">
+          <aside class="news-sidebar" id="newsSidebar"></aside>
+          <div class="news-main" id="newsMainContent">
+            <div class="news-placeholder">Виберіть новину зліва для читання</div>
+          </div>
+        </div>
+        <div class="load-more-wrap">
+          <button id="loadMoreNewsBtn" class="secondary" type="button">Більше новин</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Каталог товарів</h2>
+          <p>Перетягніть картку товару на іконку кошика вгорі, щоб швидко додати!</p>
+        </div>
+
+        <aside class="filters">
+          <div class="filter-group">
+            <span>Тип</span>
+            <div id="typeFilters" class="filter-tabs"></div>
+          </div>
+          <div class="filter-group">
+            <span>Сортування</span>
+            <select id="sortSelect">
+              <option value="default">За замовчуванням</option>
+              <option value="name-asc">Назва: А → Я</option>
+              <option value="name-desc">Назва: Я → А</option>
+              <option value="price-asc">Ціна: зростання</option>
+              <option value="price-desc">Ціна: спадання</option>
+            </select>
+          </div>
+          <div class="filter-group range-group">
+            <span>Ціна</span>
+            <div class="range-row">
+              <input id="minPrice" type="number" placeholder="Від" min="0" />
+              <input id="maxPrice" type="number" placeholder="До" min="0" />
+            </div>
+          </div>
+          <div class="filter-group">
+            <button id="resetFilters" class="secondary" type="button">Скинути фільтри</button>
+          </div>
+        </aside>
+
+        <div class="toolbar">
+          <div id="resultInfo" class="result-info"></div>
+          <div class="toolbar-actions">
+            <button id="toggleView" class="secondary" type="button">Щільний вигляд</button>
+          </div>
+        </div>
+
+        <div id="productGrid" class="product-grid"></div>
+
+        <div class="load-more-wrap">
+          <button id="loadMoreBtn" class="primary" type="button">Більше</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="analytics" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Аналітика пропозицій</h2>
+          <p>Графік динамічно змінюється залежно від обраних фільтрів у Каталозі.</p>
+        </div>
+        <div class="chart-controls">
+          <label for="chartTypeSelect"><strong>Вид графічного об'єкта:</strong></label>
+          <select id="chartTypeSelect">
+            <option value="pie">Кругова діаграма</option>
+            <option value="bar">Гістограма (Стовпчикова)</option>
+            <option value="line">Графік (Лінійна)</option>
+          </select>
+        </div>
+        <div class="chart-container" style="position: relative; height:400px; width:100%; max-width: 800px; margin: 0 auto; margin-top: 20px;">
+          <canvas id="myChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <button id="toTop" class="to-top" type="button" aria-label="Прокрутити вгору">↑</button>
+
+  <div id="cartDrawer" class="cart-drawer">
+    <div class="cart-header">
+      <h3>Кошик покупця</h3>
+      <button id="closeCart" class="icon-btn" type="button">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div>Остаточна вартість:<br><strong id="cartTotal">0 грн</strong></div>
+      <button class="primary" type="button">Відправити замовлення</button>
+    </div>
+  </div>
+
+  <div id="overlay" class="overlay hidden"></div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
